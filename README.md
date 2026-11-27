@@ -2,9 +2,10 @@
 
 YouTube チャンネルの、あなた専属のマネージャー。YouTube チャンネルを運営する人のための Windows アプリです。
 
-- 紹介とダウンロード：https://uzusio.github.io/uzu-ai-koubou/
-- プライバシーポリシー：https://uzusio.github.io/uzu-ai-koubou/privacy.html
-- 使っている部品のライセンス：https://uzusio.github.io/uzu-ai-koubou/licenses.html
+- 紹介とダウンロード：https://uzu-ai-koubou.amauzu.net/
+- プライバシーポリシー：https://uzu-ai-koubou.amauzu.net/privacy.html
+- 利用規約：https://uzu-ai-koubou.amauzu.net/terms.html
+- 使っている部品のライセンス：https://uzu-ai-koubou.amauzu.net/licenses.html
 
 このリポジトリには、紹介のページと体験版のインストーラーだけを置いています。アプリのソースは含みません。
 
