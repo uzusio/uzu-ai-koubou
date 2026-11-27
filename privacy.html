@@ -32,7 +32,7 @@
     <section>
       <h1>プライバシーポリシー</h1>
       <p class="updated">最終更新：<span id="updated-date">2026 年 11 月 27 日</span></p>
-      <p>うずAI工房（以下「このアプリ」）は、天羽うずしお丸が作る Windows のアプリです。このページは、このアプリがどんな情報を、どこで、どう扱うかを説明します。</p>
+      <p>うずAI工房（Uzu AI Koubou。以下「このアプリ」）は、天羽うずしお丸が作る Windows のアプリです。このページは、このアプリがどんな情報を、どこで、どう扱うかを説明します。</p>
     </section>
     <section>
       <h2>1. 私たちが受け取る情報</h2>
@@ -41,7 +41,7 @@
     <section>
       <h2>2. あなたの PC の中に置く情報</h2>
       <ul>
-        <li><b>YouTube から読んだ情報</b>：チャンネル・動画・再生リスト・分析の数字。あなたの PC の中（<code>%APPDATA%\channel-steward</code>）だけに置きます。YouTube の規約に従い、取ってから 30 日以内に取り直すか消します。</li>
+        <li><b>YouTube から読んだ情報</b>：チャンネル・動画・再生リスト・分析の数字（視聴回数・総再生時間・平均視聴率・登録者の増減・流入元）。あなたの PC の中（<code>%APPDATA%\channel-steward</code>）だけに置きます。YouTube の規約に従い、取ってから 30 日以内に取り直すか消します。</li>
         <li><b>YouTube の許可（リフレッシュトークン）</b>：Windows の資格情報マネージャーに置きます。画面・ログ・データベースには出しません。</li>
         <li><b>あなたが入れた情報</b>：目標・答えた質問・プラン・作業の記録。</li>
         <li><b>録画と書き出した動画</b>：あなたが選んだフォルダにあります。録画は読むだけで、書き換えも削除もしません。</li>
@@ -49,7 +49,7 @@
       <p>アンインストールのときに「アプリのデータを削除」を選ぶと、上の情報（書き出した動画を除く）を消します。</p>
       <p>アプリを使い続けたまま、YouTube から読み込んだ情報を消すこともできます。設定の「YouTube の接続」で［接続を切る］を押すと、Google の側のこのアプリへの許可を取り消し、読み込んだ YouTube の情報（動画・再生リスト・チャンネルの情報、分析の数字）をその場で消します。残した情報のうち YouTube から読み込んだ内容を含むもの（AI との会話・案・下書き）は、7 日以内に消えます。</p>
       <p>このアプリの側の情報を消しても、YouTube にある動画・再生リスト・チャンネル・分析のデータは消えません。</p>
-      <p>Google のアカウントの設定からこのアプリへの許可を取り消した場合、アプリは次に YouTube へ接続しようとしたときにそれを知り、接続し直さなければ、読み込んだ YouTube の情報を 7 日後に消します。</p>
+      <p>Google のアカウントの設定からこのアプリへの許可を取り消した場合、アプリは次に YouTube へ接続しようとしたときにそれを知り、接続し直さなければ、読み込んだ YouTube の情報を 7 日後に消します。どの場合も、YouTube から読み込んだ情報は、取ってから 30 日を過ぎると消えます。</p>
     </section>
     <section>
       <h2>3. Google（YouTube）の情報の扱い</h2>
@@ -67,7 +67,7 @@
     <section>
       <h2>4. AI に渡す情報</h2>
       <p>あなたが AI の機能（マネージャーの提案・題名の案・場面選び・相談）を使うと、このアプリは、あなたの PC に入っている AI（Claude Code または Codex）に、必要なチャンネルの情報や文字起こしを渡します。AI はあなたの契約で動き、その情報は AI の提供元（Anthropic または OpenAI）に送られ、提供元の規約とプライバシーポリシーに従って扱われます。私たちはその情報を受け取りません。</p>
-      <p>AI に情報を渡すのは、あなたがアプリの中で使う AI を選び、AI の機能を使ったときだけです。このアプリも作者も、YouTube から読んだ情報を AI の学習に使いません。AI の提供元が会話を学習に使うかどうかは、あなたの契約と設定で決まります。気になる場合は、提供元の設定を確かめてください。</p>
+      <p>AI に情報を渡すのは、あなたがアプリの中で使う AI を選び、AI の機能を使ったときだけで、その機能（提案・題名の案・場面選び・相談）を動かすためにだけ使います。広告のために使うこと、売ること、ほかの目的で第三者に渡すことはしません。このアプリも作者も、YouTube から読んだ情報を AI の学習に使いません。AI の提供元が会話を学習に使うかどうかは、あなたの契約と設定で決まります。気になる場合は、提供元の設定を確かめてください。</p>
     </section>
     <section>
       <h2>5. インターネットから取ってくるもの</h2>
@@ -87,6 +87,18 @@
     <section>
       <h2>7. 変更</h2>
       <p>このポリシーを変えたときは、このページを更新し、最終更新の日付を改めます。</p>
+    </section>
+    <section lang="en">
+      <h2>Summary in English</h2>
+      <p>Uzu AI Koubou is a Windows desktop app made by 天羽うずしお丸 that helps a YouTube creator manage their own channel. This summary is provided for convenience; the Japanese text above is the authoritative version.</p>
+      <ul>
+        <li><b>What the app reads from YouTube:</b> the signed-in user's own channel, videos, playlists, caption tracks, and YouTube Analytics metrics (views, watch time, average view percentage, subscribers gained and lost, traffic sources).</li>
+        <li><b>Scopes and use:</b> <code>youtube</code> to read and, only after the user approves each change on screen, update the user's own videos and playlists and upload clips; <code>yt-analytics.readonly</code> to read metrics; <code>youtube.force-ssl</code> only to add, update and read captions on the user's own videos.</li>
+        <li><b>Where data is stored:</b> only on the user's PC. Tokens are kept in Windows Credential Manager. We (the developer) run no server and never receive the data.</li>
+        <li><b>AI features:</b> only when the user runs an AI feature, the data needed for that feature is passed to the AI tool installed on the user's PC under the user's own account (Claude Code or Codex), which sends it to its provider (Anthropic or OpenAI). The data is used only to provide that feature, never for advertising, never sold, never shared for other purposes, and never sent for model training by the app.</li>
+        <li><b>Retention and deletion:</b> YouTube data is refreshed or deleted within 30 days. Disconnecting in the app revokes the token and deletes stored YouTube data immediately; remaining items containing YouTube content are deleted within 7 days. If access is revoked from the Google account, the data is deleted 7 days after the app detects it, and in any case within 30 days.</li>
+        <li><b>Contact:</b> uzusio6646@gmail.com</li>
+      </ul>
     </section>
   </div></div>
 </div>
