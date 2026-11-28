@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自分の YouTube の鍵の作り方｜うずAI工房</title>
+<meta name="description" content="うずAI工房で使う自分の YouTube の鍵（Google Cloud の OAuth クライアント）を作り、切り替える手順です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@800;900&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Outfit:wght@600;800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="img/icon.png">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+
+<header class="gut">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="img/icon.png" alt="">うずAI工房</a>
+    <nav class="top" aria-label="ページ">
+      <a href="index.html">ホーム</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="licenses.html">ライセンス</a>
+      <a class="get" href="index.html#download">ダウンロード</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="docpage gut">
+  <div class="wrap"><div class="doc">
+    <section>
+      <h1>自分の YouTube の鍵を作って使う</h1>
+      <p class="updated">最終更新：<span id="updated-date">2026 年 11 月 28 日</span></p>
+      <p>うずAI工房は、はじめから入っている「体験用の鍵」で YouTube に接続できます。体験用の鍵は、使う人みんなで 1 つの枠（YouTube の API の 1 日のポイント）を分け合います。たくさん使う人や、自分の Google のプロジェクトで管理したい人は、自分の鍵を作って切り替えられます。</p>
+      <p>このマニュアルは、Google Cloud で鍵を作り、うずAI工房で自分の鍵に切り替えて接続するまでの手順を書いています。ここに書いていない欄は触らずに、そのままにしてください。</p>
+      <ul>
+        <li>かかる時間：15 分ほど</li>
+        <li>要るもの：YouTube のチャンネルを持っている Google アカウント、うずAI工房（入っている版）</li>
+        <li>お金：かかりません（Google Cloud の無料の範囲です。支払いの登録も要りません）</li>
+      </ul>
+    </section>
+    <section>
+      <h2>1. Google Cloud でプロジェクトを作る</h2>
+      <ol>
+        <li>ブラウザで <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">https://console.cloud.google.com/</a> を開き、YouTube のチャンネルを持っている Google アカウントでログインします。
+          <ul>
+            <li>初めて開いたときは、利用規約に同意する画面が出ます。画面の案内に沿って国を選び、同意して進みます。</li>
+          </ul>
+        </li>
+        <li>画面のいちばん上の、プロジェクトの名前が出ている所（初めてなら「プロジェクトを選択」）を押します。</li>
+        <li>出てきた窓の右上の［新しいプロジェクト］を押します。</li>
+        <li>入れる値
+          <ul>
+            <li><strong>プロジェクト名</strong>：<code>uzu-ai-koubou</code>（好きな名前でかまいません。自分が見分けるためだけの名前です）</li>
+            <li><strong>親リソース</strong>：「組織なし」のまま</li>
+          </ul>
+        </li>
+        <li>［作成］を押します。</li>
+        <li>画面のいちばん上のプロジェクトの名前が、いま作ったものになっているかを確かめます。作った直後は、前に開いていたプロジェクトのままのことがあります。右上の通知に出る［プロジェクトを選択］を押すか、いちばん上のプロジェクトの名前を押して、いま作ったものを選び直します。</li>
+      </ol>
+    </section>
+    <section>
+      <h2>2. YouTube の API を使えるようにする</h2>
+      <p>うずAI工房は 2 つの API を使います。両方を有効にします。</p>
+      <ol>
+        <li>左上の［≡］→［API とサービス］→［ライブラリ］を押します。</li>
+        <li>検索の欄に <code>YouTube Data API v3</code> と入れ、出てきた「YouTube Data API v3」を押して、［有効にする］を押します。</li>
+        <li>もう一度［ライブラリ］に戻り、<code>YouTube Analytics API</code> で同じように［有効にする］を押します。
+          <ul>
+            <li>「YouTube Reporting API」など、似た名前の別のものは要りません。</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+    <section>
+      <h2>3. 同意の画面を作る</h2>
+      <p>接続するときに Google が出す「このアプリに許可しますか」の画面を作ります。</p>
+      <ol>
+        <li>左上の［≡］→［API とサービス］→ 左の［OAuth 同意画面］を押します。「Google Auth Platform」の画面が開きます。</li>
+        <li>「Google Auth Platform はまだ構成されていません」と出たら、［開始］を押します。4 つの段が順に出ます。
+          <ul>
+            <li><strong>アプリ情報</strong>
+              <ul>
+                <li><strong>アプリ名</strong>：<code>うずAI工房</code>（接続するときに、あなたに見える名前です）</li>
+                <li><strong>ユーザー サポートメール</strong>：自分のメールアドレスを選びます</li>
+                <li>［次へ］</li>
+              </ul>
+            </li>
+            <li><strong>対象</strong>：「<strong>外部</strong>」を選んで［次へ］
+              <ul>
+                <li>「内部」は会社や学校の Google Workspace 用です。ふつうの Google アカウントでは選べません。</li>
+              </ul>
+            </li>
+            <li><strong>連絡先情報</strong>：自分のメールアドレスを入れて［次へ］</li>
+            <li><strong>終了</strong>：「Google API サービスのユーザーデータに関するポリシー」に同意するチェックを入れ、［続行］→［作成］</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>3.1 うずAI工房のページを入れる</h3>
+      <p>3.3 で鍵を「本番」にするのに要ります。自分のホームページは要りません。うずAI工房の公開のページをそのまま入れます。</p>
+      <ol>
+        <li>左の［<strong>ブランディング</strong>］を押し、下の「アプリのドメイン」まで進めます。</li>
+        <li>入れる値
+          <ul>
+            <li><strong>アプリケーションのホームページ</strong>：<code>https://uzu-ai-koubou.amauzu.net/</code></li>
+            <li><strong>［アプリケーション プライバシー ポリシー］リンク</strong>：<code>https://uzu-ai-koubou.amauzu.net/privacy.html</code></li>
+            <li><strong>承認済みドメイン</strong>：［ドメインの追加］を押し、<code>amauzu.net</code> を入れます
+              <ul>
+                <li>先に 2 つの URL を入れると「次のドメインが見つかりません: amauzu.net」と赤い字で出ます。承認済みドメインを入れると消えます。</li>
+              </ul>
+            </li>
+            <li>ほかの欄（ロゴ・利用規約）は空のままでかまいません。</li>
+          </ul>
+        </li>
+        <li>いちばん下の［<strong>保存</strong>］を押します。</li>
+      </ol>
+
+      <h3>3.2 うずAI工房が使う許可（スコープ）を足す</h3>
+      <ol>
+        <li>左の［<strong>データアクセス</strong>］→［<strong>スコープを追加または削除</strong>］を押します。</li>
+        <li>右から出てくる一覧の下の「<strong>スコープの手動追加</strong>」の欄に、次の 3 行をそのまま貼ります。
+<pre><code>https://www.googleapis.com/auth/youtube
+https://www.googleapis.com/auth/youtube.force-ssl
+https://www.googleapis.com/auth/yt-analytics.readonly</code></pre>
+        </li>
+        <li>［テーブルに追加］→［更新］を押し、画面の下の［<strong>Save</strong>］（英語のままのボタンです）を押します。
+          <ul>
+            <li>保存すると、<code>yt-analytics.readonly</code> は「非機密のスコープ」に、ほかの 2 つは「機密性の高いスコープ」に並びます。</li>
+            <li>うずAI工房が求めるのはこの 3 つだけです。ほかのスコープにはチェックを入れません。</li>
+            <li>3 つの意味：YouTube のチャンネルの動画・再生リストを見て直す／字幕を入れる／アナリティクスの数字を読む</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>3.3 鍵を「本番」にする</h3>
+      <p>作ったばかりの鍵は「テスト中」です。テスト中のままだと、接続の許可が 7 日で切れ、テストユーザーに入れたアカウントしか接続できません。本番にすると、どちらも無くなります。</p>
+      <ol>
+        <li>左の［<strong>対象</strong>］を押します。</li>
+        <li>「公開ステータス」の［<strong>アプリを公開</strong>］を押します。「本番環境に push しますか？」の小窓が出るので、［<strong>確認</strong>］を押します。
+          <ul>
+            <li>小窓に「機密性の高いスコープ…が必要な場合は、検証のための送信が必要になります」と書いてありますが、自分だけで使う鍵は、審査に出さなくても使えます（この下の 3 の注）。</li>
+            <li>［アプリを公開］が押せず「アプリを公開するには、[ブランディング] ページで構成を完了する必要があります」と出るときは、3.1 の 2 つの URL と承認済みドメインが保存されているかを確かめます。</li>
+          </ul>
+        </li>
+        <li>「公開ステータス」が「本番」に変わったことを確かめます。
+          <ul>
+            <li>Google の審査は受けていないので、接続するときに「このアプリは Google で確認されていません」の画面が出ます（5 章）。自分で作った鍵なので、そのまま進めて大丈夫です。うずAI工房の体験用の鍵も、審査が済むまでは同じ形で使われています。</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+    <section>
+      <h2>4. 鍵（クライアント）を作って、JSON を落とす</h2>
+      <ol>
+        <li>左の［<strong>クライアント</strong>］→［<strong>クライアントを作成</strong>］を押します。</li>
+        <li>入れる値
+          <ul>
+            <li><strong>アプリケーションの種類</strong>：「<strong>デスクトップ アプリ</strong>」</li>
+            <li><strong>名前</strong>：<code>うずAI工房</code>（自分が見分けるためだけの名前です）</li>
+            <li>ほかの欄・チェック（「このクライアントを AI 搭載エージェントに使用する」など）は触りません。</li>
+          </ul>
+        </li>
+        <li>［作成］を押します。</li>
+        <li>「OAuth クライアントを作成しました」の小窓が出ます。<strong>小窓を閉じる前に</strong>、［<strong>JSON をダウンロード</strong>］を押します。
+          <ul>
+            <li>小窓を閉じると、鍵の秘密の文字列（クライアント シークレット）は二度と見られず、JSON も落とせません（小窓の英語の注意に、そう書いてあります）。閉じてしまったときは、［クライアント］の一覧で、いま作った行のごみ箱のマークで消し、1 からクライアントを作り直します（一覧にダウンロードのマークはありません）。</li>
+            <li>落ちてくるファイルの名前は <code>client_secret_（長い番号）.apps.googleusercontent.com.json</code> です。</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>4.1 JSON のファイルの扱い</h3>
+      <ul>
+        <li>このファイルには、あなたの鍵の秘密の文字列が入っています。<strong>人に渡さない、チャットや SNS に貼らない</strong>でください。</li>
+        <li>うずAI工房は、ファイルを写さずに、置いた場所を覚えます。ダウンロードのフォルダのままでも使えますが、うっかり消さないよう、ドキュメントの中などに置き場所を決めて移してから、次の章に進むと安心です。</li>
+        <li>移したあとは、<strong>消したり動かしたりしない</strong>でください。動かしたときは、5 章の［自分の鍵を使う…］で選び直します。</li>
+      </ul>
+    </section>
+    <section>
+      <h2>5. うずAI工房で自分の鍵に切り替えて接続する</h2>
+      <ol>
+        <li>うずAI工房を開き、左の並びの［設定］を押します。</li>
+        <li>「YouTube の接続」の欄を見ます。
+          <ul>
+            <li>いま接続しているときは、先に［接続を切る］を押します（つないでいる間は、鍵を替えられません）。</li>
+          </ul>
+        </li>
+        <li>「接続に使う鍵」の［<strong>自分の鍵を使う…</strong>］を押し、4 章で落とした JSON のファイルを選びます。
+          <ul>
+            <li>「自分の鍵：（ファイルの名前）」と出れば切り替わっています。</li>
+            <li>「この JSON は、OAuth クライアント（デスクトップ アプリ）の形ではありません。」と出たら、4 章の「アプリケーションの種類」が「デスクトップ アプリ」になっているかを確かめて、作り直します。</li>
+          </ul>
+        </li>
+        <li>まだ同意していなければ、「プライバシーポリシーを読み、同意します」にチェックを入れます。</li>
+        <li>［<strong>ブラウザで接続する</strong>］を押します。ブラウザに Google の画面が開きます。</li>
+        <li>YouTube のチャンネルを持っている Google アカウントを選びます。
+          <ul>
+            <li>チャンネルがブランドアカウントのときは、続けて「お使いのアカウントまたはブランド アカウントを選択してください」と出ます。チャンネルの名前の方を選びます。</li>
+            <li>「アクセスをブロック: … は Google の審査プロセスを完了していません」（エラー 403: access_denied）と出たら、鍵がまだ「テスト中」で、選んだアカウントがテストユーザーに入っていません。3.3 に戻って、鍵を本番にします。</li>
+          </ul>
+        </li>
+        <li>「このアプリは Google で確認されていません」と出ます。自分で作った鍵なので、［続行］を押して進めます。</li>
+        <li>「うずAI工房 がアクセスできる情報を選択してください」と、許可の一覧が出ます。<strong>［すべて選択］にチェックを入れて</strong>［次へ］を押します。
+          <ul>
+            <li>一部だけにすると、うずAI工房の一部の働き（アナリティクスや字幕）が使えません。</li>
+          </ul>
+        </li>
+        <li>ブラウザに「許可を受け取りました。このタブは閉じて構いません。」と出たら、タブを閉じてうずAI工房に戻ります。</li>
+        <li>「YouTube の接続」の欄に、チャンネルの名前が出ていれば終わりです。</li>
+      </ol>
+    </section>
+    <section>
+      <h2>6. 体験用の鍵に戻す</h2>
+      <p>設定の「YouTube の接続」で［接続を切る］を押してから、「接続に使う鍵」の［体験用の鍵に戻す］を押します。そのあと［ブラウザで接続する］で接続します。</p>
+    </section>
+    <section>
+      <h2>困ったとき</h2>
+      <ul>
+        <li><strong>「アクセスをブロック: うずAI工房 は Google の審査プロセスを完了していません」（エラー 403: access_denied）と出て進めない</strong>：鍵が「テスト中」のままです。3.3 で本番にしてから、もう一度［ブラウザで接続する］から接続します。</li>
+        <li><strong>7 日ほどで接続が切れる</strong>：鍵が「テスト中」のままです（テスト中の鍵は、Google の決まりで許可が 7 日で切れます）。3.3 で本番にして、設定の「YouTube の接続」で接続し直します。データ（プラン・記録・取り込んだ動画の情報）は消えません。</li>
+        <li><strong>「自分の鍵のファイルを読めません」と出る</strong>：JSON のファイルを消したか動かしています。5 章の［自分の鍵を使う…］で、いまの場所のファイルを選び直します。</li>
+        <li><strong>「鍵を替えるには、先に接続を切ってください」と出る</strong>：［接続を切る］を押してから替えます。</li>
+      </ul>
+    </section>
+  </div></div>
+</div>
+</main>
+
+<footer class="gut">
+  <div class="wrap">
+    <div><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a><a href="licenses.html">使っている部品のライセンス</a><a href="https://github.com/uzusio/uzu-ai-koubou/releases" target="_blank" rel="noopener">変わったこと（リリースノート）</a></div>
+    <p>作った人：天羽うずしお丸</p>
+  </div>
+</footer>
+
+</body>
+</html>
