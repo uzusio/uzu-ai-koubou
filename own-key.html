@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>自分の YouTube の鍵の作り方｜うずAI工房</title>
-<meta name="description" content="うずAI工房で使う自分の YouTube の鍵（Google Cloud の OAuth クライアント）を作り、切り替える手順です。">
+<title>自分の YouTube の鍵の作り方｜夕映え</title>
+<meta name="description" content="夕映えで使う自分の YouTube の鍵（Google Cloud の OAuth クライアント）を作り、切り替える手順です。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@800;900&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Outfit:wght@600;800&display=swap">
@@ -16,7 +16,7 @@
 
 <header class="gut">
   <div class="wrap bar">
-    <a class="brand" href="index.html"><img src="img/icon.png" alt="">うずAI工房</a>
+    <a class="brand" href="index.html"><img src="img/icon.png" alt="">夕映え</a>
     <nav class="top" aria-label="ページ">
       <a href="index.html">ホーム</a>
       <a href="privacy.html">プライバシーポリシー</a>
@@ -32,11 +32,11 @@
     <section>
       <h1>自分の YouTube の鍵を作って使う</h1>
       <p class="updated">最終更新：<span id="updated-date">2026 年 11 月 28 日</span></p>
-      <p>うずAI工房は、はじめから入っている「体験用の鍵」で YouTube に接続できます。体験用の鍵は、使う人みんなで 1 つの枠（YouTube の API の 1 日のポイント）を分け合います。たくさん使う人や、自分の Google のプロジェクトで管理したい人は、自分の鍵を作って切り替えられます。</p>
-      <p>このマニュアルは、Google Cloud で鍵を作り、うずAI工房で自分の鍵に切り替えて接続するまでの手順を書いています。ここに書いていない欄は触らずに、そのままにしてください。</p>
+      <p>夕映え（ゆうばえ。旧名 うずAI工房）は、はじめから入っている「体験用の鍵」で YouTube に接続できます。体験用の鍵は、使う人みんなで 1 つの枠（YouTube の API の 1 日のポイント）を分け合います。たくさん使う人や、自分の Google のプロジェクトで管理したい人は、自分の鍵を作って切り替えられます。</p>
+      <p>このマニュアルは、Google Cloud で鍵を作り、夕映えで自分の鍵に切り替えて接続するまでの手順を書いています。ここに書いていない欄は触らずに、そのままにしてください。</p>
       <ul>
         <li>かかる時間：15 分ほど</li>
-        <li>要るもの：YouTube のチャンネルを持っている Google アカウント、うずAI工房（入っている版）</li>
+        <li>要るもの：YouTube のチャンネルを持っている Google アカウント、夕映え（入っている版）</li>
         <li>お金：かかりません（Google Cloud の無料の範囲です。支払いの登録も要りません）</li>
       </ul>
     </section>
@@ -62,7 +62,7 @@
     </section>
     <section>
       <h2>2. YouTube の API を使えるようにする</h2>
-      <p>うずAI工房は 2 つの API を使います。両方を有効にします。</p>
+      <p>夕映えは 2 つの API を使います。両方を有効にします。</p>
       <ol>
         <li>左上の［≡］→［API とサービス］→［ライブラリ］を押します。</li>
         <li>検索の欄に <code>YouTube Data API v3</code> と入れ、出てきた「YouTube Data API v3」を押して、［有効にする］を押します。</li>
@@ -82,7 +82,7 @@
           <ul>
             <li><strong>アプリ情報</strong>
               <ul>
-                <li><strong>アプリ名</strong>：<code>うずAI工房</code>（接続するときに、あなたに見える名前です）</li>
+                <li><strong>アプリ名</strong>：<code>夕映え</code>（接続するときに、あなたに見える名前です）</li>
                 <li><strong>ユーザー サポートメール</strong>：自分のメールアドレスを選びます</li>
                 <li>［次へ］</li>
               </ul>
@@ -98,8 +98,8 @@
         </li>
       </ol>
 
-      <h3>3.1 うずAI工房のページを入れる</h3>
-      <p>3.3 で鍵を「本番」にするのに要ります。自分のホームページは要りません。うずAI工房の公開のページをそのまま入れます。</p>
+      <h3>3.1 夕映えのページを入れる</h3>
+      <p>3.3 で鍵を「本番」にするのに要ります。自分のホームページは要りません。夕映えの公開のページをそのまま入れます。</p>
       <ol>
         <li>左の［<strong>ブランディング</strong>］を押し、下の「アプリのドメイン」まで進めます。</li>
         <li>入れる値
@@ -117,7 +117,7 @@
         <li>いちばん下の［<strong>保存</strong>］を押します。</li>
       </ol>
 
-      <h3>3.2 うずAI工房が使う許可（スコープ）を足す</h3>
+      <h3>3.2 夕映えが使う許可（スコープ）を足す</h3>
       <ol>
         <li>左の［<strong>データアクセス</strong>］→［<strong>スコープを追加または削除</strong>］を押します。</li>
         <li>右から出てくる一覧の下の「<strong>スコープの手動追加</strong>」の欄に、次の 3 行をそのまま貼ります。
@@ -128,7 +128,7 @@ https://www.googleapis.com/auth/yt-analytics.readonly</code></pre>
         <li>［テーブルに追加］→［更新］を押し、画面の下の［<strong>Save</strong>］（英語のままのボタンです）を押します。
           <ul>
             <li>保存すると、<code>yt-analytics.readonly</code> は「非機密のスコープ」に、ほかの 2 つは「機密性の高いスコープ」に並びます。</li>
-            <li>うずAI工房が求めるのはこの 3 つだけです。ほかのスコープにはチェックを入れません。</li>
+            <li>夕映えが求めるのはこの 3 つだけです。ほかのスコープにはチェックを入れません。</li>
             <li>3 つの意味：YouTube のチャンネルの動画・再生リストを見て直す／字幕を入れる／アナリティクスの数字を読む</li>
           </ul>
         </li>
@@ -146,7 +146,7 @@ https://www.googleapis.com/auth/yt-analytics.readonly</code></pre>
         </li>
         <li>「公開ステータス」が「本番」に変わったことを確かめます。
           <ul>
-            <li>Google の審査は受けていないので、接続するときに「このアプリは Google で確認されていません」の画面が出ます（5 章）。自分で作った鍵なので、そのまま進めて大丈夫です。うずAI工房の体験用の鍵も、審査が済むまでは同じ形で使われています。</li>
+            <li>Google の審査は受けていないので、接続するときに「このアプリは Google で確認されていません」の画面が出ます（5 章）。自分で作った鍵なので、そのまま進めて大丈夫です。夕映えの体験用の鍵も、審査が済むまでは同じ形で使われています。</li>
           </ul>
         </li>
       </ol>
@@ -158,7 +158,7 @@ https://www.googleapis.com/auth/yt-analytics.readonly</code></pre>
         <li>入れる値
           <ul>
             <li><strong>アプリケーションの種類</strong>：「<strong>デスクトップ アプリ</strong>」</li>
-            <li><strong>名前</strong>：<code>うずAI工房</code>（自分が見分けるためだけの名前です）</li>
+            <li><strong>名前</strong>：<code>夕映え</code>（自分が見分けるためだけの名前です）</li>
             <li>ほかの欄・チェック（「このクライアントを AI 搭載エージェントに使用する」など）は触りません。</li>
           </ul>
         </li>
@@ -174,14 +174,14 @@ https://www.googleapis.com/auth/yt-analytics.readonly</code></pre>
       <h3>4.1 JSON のファイルの扱い</h3>
       <ul>
         <li>このファイルには、あなたの鍵の秘密の文字列が入っています。<strong>人に渡さない、チャットや SNS に貼らない</strong>でください。</li>
-        <li>うずAI工房は、ファイルを写さずに、置いた場所を覚えます。ダウンロードのフォルダのままでも使えますが、うっかり消さないよう、ドキュメントの中などに置き場所を決めて移してから、次の章に進むと安心です。</li>
+        <li>夕映えは、ファイルを写さずに、置いた場所を覚えます。ダウンロードのフォルダのままでも使えますが、うっかり消さないよう、ドキュメントの中などに置き場所を決めて移してから、次の章に進むと安心です。</li>
         <li>移したあとは、<strong>消したり動かしたりしない</strong>でください。動かしたときは、5 章の［自分の鍵を使う…］で選び直します。</li>
       </ul>
     </section>
     <section>
-      <h2>5. うずAI工房で自分の鍵に切り替えて接続する</h2>
+      <h2>5. 夕映えで自分の鍵に切り替えて接続する</h2>
       <ol>
-        <li>うずAI工房を開き、左の並びの［設定］を押します。</li>
+        <li>夕映えを開き、左の並びの［設定］を押します。</li>
         <li>「YouTube の接続」の欄を見ます。
           <ul>
             <li>いま接続しているときは、先に［接続を切る］を押します（つないでいる間は、鍵を替えられません）。</li>
@@ -202,12 +202,12 @@ https://www.googleapis.com/auth/yt-analytics.readonly</code></pre>
           </ul>
         </li>
         <li>「このアプリは Google で確認されていません」と出ます。自分で作った鍵なので、［続行］を押して進めます。</li>
-        <li>「うずAI工房 がアクセスできる情報を選択してください」と、許可の一覧が出ます。<strong>［すべて選択］にチェックを入れて</strong>［次へ］を押します。
+        <li>「夕映え がアクセスできる情報を選択してください」と、許可の一覧が出ます。<strong>［すべて選択］にチェックを入れて</strong>［次へ］を押します。
           <ul>
-            <li>一部だけにすると、うずAI工房の一部の働き（アナリティクスや字幕）が使えません。</li>
+            <li>一部だけにすると、夕映えの一部の働き（アナリティクスや字幕）が使えません。</li>
           </ul>
         </li>
-        <li>ブラウザに「許可を受け取りました。このタブは閉じて構いません。」と出たら、タブを閉じてうずAI工房に戻ります。</li>
+        <li>ブラウザに「許可を受け取りました。このタブは閉じて構いません。」と出たら、タブを閉じて夕映えに戻ります。</li>
         <li>「YouTube の接続」の欄に、チャンネルの名前が出ていれば終わりです。</li>
       </ol>
     </section>
@@ -218,7 +218,7 @@ https://www.googleapis.com/auth/yt-analytics.readonly</code></pre>
     <section>
       <h2>困ったとき</h2>
       <ul>
-        <li><strong>「アクセスをブロック: うずAI工房 は Google の審査プロセスを完了していません」（エラー 403: access_denied）と出て進めない</strong>：鍵が「テスト中」のままです。3.3 で本番にしてから、もう一度［ブラウザで接続する］から接続します。</li>
+        <li><strong>「アクセスをブロック: 夕映え は Google の審査プロセスを完了していません」（エラー 403: access_denied）と出て進めない</strong>：鍵が「テスト中」のままです。3.3 で本番にしてから、もう一度［ブラウザで接続する］から接続します。</li>
         <li><strong>7 日ほどで接続が切れる</strong>：鍵が「テスト中」のままです（テスト中の鍵は、Google の決まりで許可が 7 日で切れます）。3.3 で本番にして、設定の「YouTube の接続」で接続し直します。データ（プラン・記録・取り込んだ動画の情報）は消えません。</li>
         <li><strong>「自分の鍵のファイルを読めません」と出る</strong>：JSON のファイルを消したか動かしています。5 章の［自分の鍵を使う…］で、いまの場所のファイルを選び直します。</li>
         <li><strong>「鍵を替えるには、先に接続を切ってください」と出る</strong>：［接続を切る］を押してから替えます。</li>
