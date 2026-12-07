@@ -28,6 +28,8 @@
 
 <main>
   <section class="hero gut">
+    <!-- 暗い地の透かし：アプリの画面の写真を薄く敷く（飾り。読み上げない）。帯（.hero-bands）より下、文字（.wrap）より下 -->
+    <div class="hero-ghost" aria-hidden="true"><img src="img/plan.png" alt=""><img src="img/clip.png" alt=""></div>
     <svg class="hero-bands" viewBox="0 0 560 200" aria-hidden="true">
       <!-- 形はアプリのホームの褒める欄の飾り（src/lib/sunset.ts の bandParts）と同じ：斜めの夕焼けの帯 4 本と、境目の線 3 本。境目の線は最初の画面の地の色 -->
       <g transform="rotate(-22 560 200) translate(0 -26)">
@@ -70,8 +72,15 @@
   <section class="movie gut" id="movie">
     <div class="wrap">
       <h2 class="sec-h">90 秒で、<em>夕映え</em>を見る。</h2>
-      <video class="promo" src="assets/promo.mp4" poster="assets/promo-poster.jpg" width="1080" height="1080" muted autoplay loop playsinline controls preload="metadata" aria-label="夕映えの紹介動画（88 秒）。配信者の悩みから、盛り上がった所を見つける・Shorts にする・動画の情報を整える・AI から使える、までを見せる"></video>
+      <button type="button" class="promo-open" aria-label="紹介動画を大きく見る">
+        <video class="promo" src="assets/promo.mp4" poster="assets/promo-poster.jpg" width="1080" height="1080" muted autoplay loop playsinline preload="metadata"></video>
+        <span class="promo-badge" aria-hidden="true">▶ 大きく見る</span>
+      </button>
     </div>
+    <dialog class="promo-dialog">
+      <video class="promo-big" src="assets/promo.mp4" poster="assets/promo-poster.jpg" width="1080" height="1080" controls playsinline preload="metadata" aria-label="夕映えの紹介動画（88 秒）。配信者の悩みから、盛り上がった所を見つける・Shorts にする・動画の情報を整える・AI から使える、までを見せる"></video>
+      <button type="button" class="promo-close" aria-label="閉じる">×</button>
+    </dialog>
   </section>
 
   <section class="feats gut" id="feats">
