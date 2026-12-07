@@ -2,26 +2,27 @@ html { -webkit-text-size-adjust: 100%; }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
 /* まだ押せないボタン（体験版の準備中） */
-.btn.soon, .btn.soon:hover, .btn.soon:active { background: #5f6f7c; cursor: default; transform: none; box-shadow: 0 6px 0 #05080a; }
+.btn.soon, .btn.soon:hover, .btn.soon:active { background: #5E6975; cursor: default; transform: none; box-shadow: 0 6px 0 #05080a; }
 
-/* 配置：墨色の大きな最初の画面（特大の見出し＋傾けた実物の画面＋ステッカー）→ 流れる黄色の帯 → 実物の画面つきの機能を左右交互 → 墨色の「決めるのはあなた」→ 空色のダウンロード。
+/* 配置：紺の大きな最初の画面（特大の見出し＋傾けた実物の画面＋ステッカー＋夕日の絵）→ 流れる赤い帯 → 紹介動画 → 実物の画面つきの機能を左右交互 → 紺の「決めるのはあなた」→ 橙のダウンロード。
+   色はアプリの夕映え（明るい。PC が暗い設定のときは夕映え・暗い）に合わせる。
    形はアプリと同じ：太い縁取りと、下にずらした影。 */
 :root {
-  --bg: #eef7fd;
-  --paper: #ffffff;
-  --edge: #161c21;      /* 縁取りと影 */
-  --text: #18212a;
-  --mut: #5f6f7c;
-  --sky: #a9d4f0;
-  --sky2: #d9eefb;
-  --line: #d3e4f0;
-  --blue: #2a7db8;
-  --crimson: #d42a45;
-  --yellow: #ffcf5c;
-  --night: #161c21;     /* 墨色の面（両方のテーマで暗い） */
-  --night2: #1f2830;
-  --night-text: #e6eef4;
-  --night-mut: #9fb3c2;
+  --bg: #F6F4EF;
+  --paper: #FFFFFF;
+  --edge: #161C21;      /* 縁取りと影 */
+  --text: #232C36;
+  --mut: #5E6975;
+  --sky: #FF9A3C;       /* 影・帯・ステッカーの橙（名前は前の見た目のまま） */
+  --sky2: #EFEBE3;
+  --line: #E2DCD0;
+  --blue: #C7272B;      /* 見出しの強調（名前は前の見た目のまま） */
+  --crimson: #DC2F33;
+  --yellow: #FFCF5C;
+  --night: #1B2A3F;     /* 紺の面（両方のテーマで暗い） */
+  --night2: #213453;
+  --night-text: #F6F4EF;
+  --night-mut: #9FB0C6;
   --display: "M PLUS 1p", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
   --round: "Zen Maru Gothic", "M PLUS 1p", "Hiragino Maru Gothic ProN", sans-serif;
   --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
@@ -29,17 +30,17 @@ img { max-width: 100%; }
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #10161b; --paper: #1b232a; --edge: #05080a; --text: #e3ecf2; --mut: #9fb0bd;
-    --sky: #4f8fb9; --sky2: #1d3140; --line: #2c3b47; --blue: #7cc0ec; --crimson: #e8405a;
-    --yellow: #ffcf5c;
-    --night: #0a0e11; --night2: #151c22; --night-text: #e6eef4; --night-mut: #9fb3c2; color-scheme: dark;
+    --bg: #16233A; --paper: #213453; --edge: #05090F; --text: #DCE4EE; --mut: #9FB0C6;
+    --sky: #FF9A3C; --sky2: #2C426A; --line: #2F4260; --blue: #FF8A80; --crimson: #DC2F33;
+    --yellow: #FFCF5C;
+    --night: #0C1420; --night2: #16233A; --night-text: #F6F4EF; --night-mut: #9FB0C6; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #10161b; --paper: #1b232a; --edge: #05080a; --text: #e3ecf2; --mut: #9fb0bd;
-  --sky: #4f8fb9; --sky2: #1d3140; --line: #2c3b47; --blue: #7cc0ec; --crimson: #e8405a;
-  --yellow: #ffcf5c;
-  --night: #0a0e11; --night2: #151c22; --night-text: #e6eef4; --night-mut: #9fb3c2; color-scheme: dark;
+  --bg: #16233A; --paper: #213453; --edge: #05090F; --text: #DCE4EE; --mut: #9FB0C6;
+  --sky: #FF9A3C; --sky2: #2C426A; --line: #2F4260; --blue: #FF8A80; --crimson: #DC2F33;
+  --yellow: #FFCF5C;
+  --night: #0C1420; --night2: #16233A; --night-text: #F6F4EF; --night-mut: #9FB0C6; color-scheme: dark;
 }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -59,15 +60,15 @@ header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; backg
 .brand { font-family: var(--display); font-weight: 900; font-size: 20px; letter-spacing: 0.03em; display: flex; align-items: center; gap: 10px; color: var(--night-text); text-decoration: none; }
 .brand img { width: 34px; height: 34px; border-radius: 9px; display: block; }
 nav.top { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; align-items: center; }
-nav.top a { color: #b6c7d3; text-decoration: none; font-size: 14px; font-weight: 500; padding: 4px 12px; border-radius: 999px; }
-nav.top a[aria-current="page"] { background: #e6eef4; color: #161c21; font-weight: 700; }
+nav.top a { color: var(--night-mut); text-decoration: none; font-size: 14px; font-weight: 500; padding: 4px 12px; border-radius: 999px; }
+nav.top a[aria-current="page"] { background: var(--night-text); color: #161c21; font-weight: 700; }
 nav.top a.get { background: var(--crimson); color: #fff; font-family: var(--round); font-weight: 900; box-shadow: 0 3px 0 #05080a; }
 
 /* 最初の画面 */
 .hero { background: var(--night); color: var(--night-text); position: relative; overflow: hidden; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 40px; align-items: center; padding-block: 64px 96px; position: relative; z-index: 1; }
-.swirl { position: absolute; width: 900px; height: 900px; right: -260px; top: -220px; opacity: .5; animation: spin 60s linear infinite; pointer-events: none; }
-@keyframes spin { to { transform: rotate(360deg); } }
+/* 斜めの夕焼けの帯（アプリのホームの褒める欄の飾りと同じ形を 1.5 倍。右下の角から外へ抜ける。動かさない） */
+.hero-bands { position: absolute; right: 0; bottom: 96px; width: 840px; height: 300px; pointer-events: none; z-index: 0; overflow: visible; }
 .eyebrow { font-family: var(--round); font-weight: 700; font-size: clamp(16px, 2vw, 20px); color: var(--sky); letter-spacing: 0.06em; }
 .hero h1 { font-family: var(--display); font-weight: 900; font-size: clamp(38px, 5.4vw, 70px); line-height: 1.18; letter-spacing: -0.01em; color: #fff; margin-top: 10px; }
 .hero h1 .hl { color: #161c21; background: var(--yellow); padding: 0 .14em; border-radius: .12em; display: inline-block; white-space: nowrap; transform: rotate(-2deg); box-shadow: 5px 5px 0 var(--crimson); margin-top: .08em; }
@@ -79,30 +80,30 @@ nav.top a.get { background: var(--crimson); color: #fff; font-family: var(--roun
 .btn small { display: block; font-family: var(--body); font-weight: 500; font-size: 12px; opacity: .92; }
 .ghost { color: var(--night-text); font-family: var(--round); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--sky); padding-bottom: 2px; }
 .stage { position: relative; }
-.win { background: #161c21; border: 3px solid #05080a; border-radius: 16px; overflow: hidden; box-shadow: 12px 12px 0 var(--sky); transform: rotate(2.2deg); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+.win { background: var(--night); border: 3px solid #05080a; border-radius: 16px; overflow: hidden; box-shadow: 12px 12px 0 var(--sky); transform: rotate(2.2deg); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
 .stage:hover .win { transform: rotate(0deg) scale(1.02); }
-.win-bar { display: flex; gap: 6px; padding: 9px 12px; background: #0b1014; }
-.win-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a4852; }
+.win-bar { display: flex; gap: 6px; padding: 9px 12px; background: #0C1420; }
+.win-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2F4260; }
 .win-bar i:first-child { background: var(--crimson); }
 .win-bar i:nth-child(2) { background: var(--yellow); }
 .win img { display: block; width: 100%; height: auto; }
 .sticker { position: absolute; font-family: var(--round); font-weight: 900; font-size: clamp(13px, 1.5vw, 17px); padding: 8px 16px; border-radius: 999px; border: 3px solid #05080a; box-shadow: 0 4px 0 #05080a; white-space: nowrap; animation: pop .5s cubic-bezier(.34,1.56,.64,1) backwards; }
 .sticker.s1 { background: var(--yellow); color: #161c21; left: -4%; top: 14%; transform: rotate(-8deg); animation-delay: .2s; }
-.sticker.s2 { background: #a9d4f0; color: #161c21; right: -2%; bottom: 20%; transform: rotate(6deg); animation-delay: .35s; }
+.sticker.s2 { background: var(--sky); color: #161c21; right: -2%; bottom: 20%; transform: rotate(6deg); animation-delay: .35s; }
 .sticker.s3 { background: var(--crimson); color: #fff; left: 12%; bottom: -5%; transform: rotate(-3deg); animation-delay: .5s; }
 @keyframes pop { from { scale: 0.4; } }
 
 /* 流れる帯 */
-.band { background: #a9d4f0; color: #161c21; border-block: 3px solid #05080a; overflow: hidden; transform: rotate(-1.2deg) scale(1.03); margin-block: -22px 0; position: relative; z-index: 2; }
+.band { background: #DC2F33; color: #FFFFFF; border-block: 3px solid #05080a; overflow: hidden; transform: rotate(-1.2deg) scale(1.03); margin-block: -22px 0; position: relative; z-index: 2; }
 .track { display: flex; width: max-content; animation: slide 26s linear infinite; }
 .track span { font-family: var(--display); font-weight: 900; font-size: clamp(20px, 3vw, 30px); padding: 8px 0; white-space: nowrap; }
-.track span b { color: #1f5f8e; padding: 0 .6em; font-weight: 900; }
+.track span b { color: #FFCF5C; padding: 0 .6em; font-weight: 900; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
 /* 紹介動画（最初の画面の下） */
 .movie { padding-block: 96px 0; }
 .movie .wrap { display: grid; gap: 36px; justify-items: center; text-align: center; }
-.promo { display: block; width: min(100%, 640px); height: auto; aspect-ratio: 1 / 1; background: #161c21; border: 3px solid var(--edge); border-radius: 18px; box-shadow: 12px 12px 0 var(--sky); }
+.promo { display: block; width: min(100%, 640px); height: auto; aspect-ratio: 1 / 1; background: var(--night); border: 3px solid var(--edge); border-radius: 18px; box-shadow: 12px 12px 0 var(--sky); }
 @media (max-width: 820px) { .movie { padding-block: 72px 0; } .promo { box-shadow: 7px 7px 0 var(--sky); } }
 
 /* できること */
@@ -130,13 +131,14 @@ nav.top a.get { background: var(--crimson); color: #fff; font-family: var(--roun
 .trust .wrap { padding-block: 88px; position: relative; z-index: 1; }
 .trust .sec-h { color: #fff; }
 .trust .sec-h em { color: var(--yellow); }
+.trust a { color: var(--sky); }  /* 紺の面の上では見出しの赤が読めないので、リンクは橙 */
 .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 44px; }
 .pillar { background: var(--night2); border: 3px solid #05080a; border-radius: 18px; padding: 26px 24px; box-shadow: 0 6px 0 #05080a; display: grid; gap: 10px; align-content: start; min-width: 0; }
 .pillar svg { width: 56px; height: 56px; }
 .pillar h3 { font-family: var(--display); font-weight: 900; font-size: 22px; color: #fff; }
 .pillar p { color: var(--night-mut); font-size: 15px; }
 .flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 40px; font-family: var(--round); font-weight: 900; font-size: clamp(15px, 2vw, 19px); }
-.flow span { padding: 6px 18px; border-radius: 999px; border: 3px solid #05080a; background: #a9d4f0; color: #161c21; box-shadow: 0 4px 0 #05080a; }
+.flow span { padding: 6px 18px; border-radius: 999px; border: 3px solid #05080a; background: var(--sky); color: #161c21; box-shadow: 0 4px 0 #05080a; }
 .flow span.you { background: var(--yellow); transform: rotate(-3deg) scale(1.08); }
 .flow i { font-style: normal; color: var(--night-mut); }
 
@@ -146,7 +148,7 @@ nav.top a.get { background: var(--crimson); color: #fff; font-family: var(--roun
 .dl-box .sec-h { color: #161c21; }
 .dl-main { display: grid; gap: 18px; justify-items: start; }
 .dl-main img { width: 88px; height: 88px; border-radius: 22px; border: 3px solid #05080a; box-shadow: 0 5px 0 #05080a; }
-.note { font-size: 13px; color: #24313b; }
+.note { font-size: 13px; color: #232C36; }
 .req { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .req li { background: #fff; color: #161c21; border: 3px solid #05080a; border-radius: 14px; padding: 12px 16px; display: grid; gap: 2px; font-size: 15px; line-height: 1.6; }
 .req b { font-family: var(--round); font-weight: 900; }
@@ -204,11 +206,12 @@ details.tp summary:focus-visible { outline: 3px solid var(--yellow); outline-off
 
 footer { background: var(--night); color: var(--night-mut); padding-block: 28px 44px; font-size: 14px; }
 footer .wrap { display: grid; gap: 10px; }
-footer a { color: #a9d4f0; margin-right: 16px; }
+footer a { color: var(--sky); margin-right: 16px; }
 
 @media (max-width: 820px) {
   .hero .wrap, .feat, .dl-box { grid-template-columns: minmax(0, 1fr); }
   .hero .wrap { padding-block: 44px 80px; gap: 48px; }
+  .hero-bands { width: 560px; height: 200px; bottom: 56px; }  /* 1 列ではアプリの札と同じ大きさ。写真の窓の下に出る */
   .feat { gap: 24px; margin-top: 56px; }
   .feat.flip .shot { order: 0; }
   .pillars { grid-template-columns: minmax(0, 1fr); }
@@ -219,6 +222,6 @@ footer a { color: #a9d4f0; margin-right: 16px; }
   .dl-box { box-shadow: 7px 7px 0 var(--edge); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .swirl, .track, .sticker, .rise { animation: none; }
+  .track, .sticker, .rise { animation: none; }
   .btn, .win, .crop { transition: none; }
 }
