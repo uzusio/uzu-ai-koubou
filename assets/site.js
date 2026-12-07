@@ -10,6 +10,13 @@
     swirl.setAttribute("d", d);
   }
 
+  // 紹介動画：動きを減らす設定の人には自動で流さない（再生の操作から流せる）
+  var promo = document.querySelector("video.promo");
+  if (promo && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    promo.removeAttribute("autoplay");
+    promo.pause();
+  }
+
   // 画面の切り抜きが見えたら浮き上がらせる（見えない間も表示はしてある）
   var rises = document.querySelectorAll(".rise");
   if ("IntersectionObserver" in window) {
