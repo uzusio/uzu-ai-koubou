@@ -10,6 +10,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@800;900&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Outfit:wght@600;800&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="icon" href="img/icon.png">
+<link rel="alternate" hreflang="ja" href="https://uzu-ai-koubou.amauzu.net/privacy.html">
+<link rel="alternate" hreflang="en" href="https://uzu-ai-koubou.amauzu.net/en/privacy.html">
+<link rel="alternate" hreflang="ko" href="https://uzu-ai-koubou.amauzu.net/ko/privacy.html">
 <script src="assets/site.js" defer></script>
 </head>
 <body>
@@ -23,6 +26,14 @@
       <a href="licenses.html">ライセンス</a>
       <a class="get" href="index.html#download">ダウンロード</a>
     </nav>
+    <details class="lang">
+      <summary aria-label="言語：日本語"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9M12 3c-2.5 2.5-3.8 5.5-3.8 9s1.3 6.5 3.8 9"/></svg>日本語<span class="caret" aria-hidden="true">▾</span></summary>
+      <ul class="lang-menu">
+        <li><a href="privacy.html" lang="ja" hreflang="ja" aria-current="true">日本語</a></li>
+        <li><a href="en/privacy.html" lang="en" hreflang="en">English</a></li>
+        <li><a href="ko/privacy.html" lang="ko" hreflang="ko">한국어</a></li>
+      </ul>
+    </details>
   </div>
 </header>
 
@@ -32,7 +43,7 @@
     <section>
       <h1>プライバシーポリシー</h1>
       <p class="updated">最終更新：<span id="updated-date">2026 年 12 月 7 日</span></p>
-      <p>夕映え（ゆうばえ。Yuubae。以下「このアプリ」）は、天羽うずしお丸が作る Windows のアプリです。このページは、このアプリがどんな情報を、どこで、どう扱うかを説明します。</p>
+      <p>夕映え（ゆうばえ。Yubae。以下「このアプリ」）は、天羽うずしお丸が作る Windows のアプリです。このページは、このアプリがどんな情報を、どこで、どう扱うかを説明します。</p>
     </section>
     <section>
       <h2>1. 私たちが受け取る情報</h2>
@@ -86,7 +97,7 @@
         <li><code>youtube.force-ssl</code>：あなたの動画の字幕だけに使います。アプリで作った字幕（あなたの録画の文字起こしと、その訳）を、あなたが承認したあとに入れる・直すためと、同じ字幕を重ねて入れないよう、動画に入っている字幕を読むため。</li>
       </ul>
       <p><b>Google API から受け取った情報の使用と、他のアプリへの転送は、限定的使用の要件を含む <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API サービスのユーザーデータに関するポリシー</a> に従います。</b></p>
-      <p class="policy-en">Yuubae's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+      <p class="policy-en">Yubae's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
     </section>
     <section>
       <h2>5. AI に渡す情報</h2>
@@ -114,7 +125,7 @@
     </section>
     <section lang="en">
       <h2>Summary in English</h2>
-      <p>Yuubae (formerly Uzu AI Koubou) is a Windows desktop app made by 天羽うずしお丸 that helps a YouTube creator manage their own channel. This summary is provided for convenience; the Japanese text above is the authoritative version.</p>
+      <p>Yubae (formerly Uzu AI Koubou) is a Windows desktop app made by 天羽うずしお丸 that helps a YouTube creator manage their own channel. This summary is provided for convenience; the Japanese text above is the authoritative version.</p>
       <ul>
         <li><b>What the app reads from YouTube:</b> the signed-in user's own channel, videos, playlists, caption tracks, and YouTube Analytics metrics (views, watch time, average view percentage, subscribers gained and lost, traffic sources).</li>
         <li><b>Scopes and use:</b> <code>youtube</code> to read and, only after the user approves each change on screen, update the user's own videos and playlists and upload clips; <code>yt-analytics.readonly</code> to read metrics; <code>youtube.force-ssl</code> only to add, update and read captions on the user's own videos.</li>

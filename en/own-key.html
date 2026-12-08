@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to make your own YouTube key | Yubae</title>
+<meta name="description" content="Steps to make your own YouTube key for Yubae (an OAuth client in Google Cloud) and switch to it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@800;900&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Outfit:wght@600;800&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../img/icon.png">
+<link rel="alternate" hreflang="ja" href="https://uzu-ai-koubou.amauzu.net/own-key.html">
+<link rel="alternate" hreflang="en" href="https://uzu-ai-koubou.amauzu.net/en/own-key.html">
+<link rel="alternate" hreflang="ko" href="https://uzu-ai-koubou.amauzu.net/ko/own-key.html">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+
+<header class="gut">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="../img/icon.png" alt="">Yubae</a>
+    <nav class="top" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="licenses.html">Licenses</a>
+      <a class="get" href="index.html#download">Download</a>
+    </nav>
+    <details class="lang">
+      <summary aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9M12 3c-2.5 2.5-3.8 5.5-3.8 9s1.3 6.5 3.8 9"/></svg>English<span class="caret" aria-hidden="true">▾</span></summary>
+      <ul class="lang-menu">
+        <li><a href="../own-key.html" lang="ja" hreflang="ja">日本語</a></li>
+        <li><a href="own-key.html" lang="en" hreflang="en" aria-current="true">English</a></li>
+        <li><a href="../ko/own-key.html" lang="ko" hreflang="ko">한국어</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main>
+<div class="docpage gut">
+  <div class="wrap"><div class="doc">
+    <section>
+      <h1>Make and use your own YouTube key</h1>
+      <p class="updated">Last updated: <span id="updated-date">November 28, 2026</span></p>
+      <p>Yubae can connect to YouTube with the “trial key” that comes built in. Everyone who uses the trial key shares one allowance (the YouTube API's daily points). If you use the app a lot, or want to manage things in your own Google project, you can make your own key and switch to it.</p>
+      <p>This guide covers the steps from making a key in Google Cloud to switching Yubae to your own key and connecting. Leave any fields not mentioned here as they are; don't touch them.</p>
+      <ul>
+        <li>Time needed: about 15 minutes</li>
+        <li>What you need: the Google Account that owns your YouTube channel, and Yubae (installed)</li>
+        <li>Cost: free (it stays within Google Cloud's free usage, and you don't need to register a payment method)</li>
+      </ul>
+    </section>
+    <section>
+      <h2>1. Create a project in Google Cloud</h2>
+      <ol>
+        <li>In your browser, open <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">https://console.cloud.google.com/</a> and sign in with the Google Account that owns your YouTube channel.
+          <ul>
+            <li>The first time you open it, a screen asks you to agree to the terms of service. Follow the on-screen instructions to choose your country, agree, and continue.</li>
+          </ul>
+        </li>
+        <li>At the very top of the screen, click where the project name is shown (“Select a project” if this is your first time).</li>
+        <li>In the window that opens, click [New project] at the top right.</li>
+        <li>Values to enter
+          <ul>
+            <li><strong>Project name</strong>: <code>uzu-ai-koubou</code> (any name is fine; it's only for you to tell projects apart)</li>
+            <li><strong>Parent resource</strong>: leave it as “No organization”</li>
+          </ul>
+        </li>
+        <li>Click [Create].</li>
+        <li>Check that the project name at the very top of the screen is the one you just created. Right after creating it, the screen may still show the project you had open before. Click [Select project] in the notification at the top right, or click the project name at the very top and choose the one you just created.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>2. Turn on the YouTube APIs</h2>
+      <p>Yubae uses two APIs. Enable both.</p>
+      <ol>
+        <li>At the top left, click [≡] → [APIs &amp; services] → [Library].</li>
+        <li>Type <code>YouTube Data API v3</code> in the search box, click “YouTube Data API v3” in the results, and click [Enable].</li>
+        <li>Go back to [Library] and do the same for <code>YouTube Analytics API</code>: click [Enable].
+          <ul>
+            <li>You don't need other APIs with similar names, such as “YouTube Reporting API”.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+    <section>
+      <h2>3. Set up the consent screen</h2>
+      <p>Here you set up the “Do you allow this app?” screen that Google shows when you connect.</p>
+      <ol>
+        <li>At the top left, click [≡] → [APIs &amp; services] → [OAuth consent screen] on the left. The “Google Auth platform” screen opens.</li>
+        <li>If it says “Google Auth platform not configured yet”, click [Get Started]. Four steps appear in order.
+          <ul>
+            <li><strong>App Information</strong>
+              <ul>
+                <li><strong>App name</strong>: <code>Yubae</code> (the name you will see when you connect)</li>
+                <li><strong>User support email</strong>: choose your own email address</li>
+                <li>[Next]</li>
+              </ul>
+            </li>
+            <li><strong>Audience</strong>: choose “<strong>External</strong>” and click [Next]
+              <ul>
+                <li>“Internal” is for Google Workspace at a company or school. You can't choose it with a regular Google Account.</li>
+              </ul>
+            </li>
+            <li><strong>Contact Information</strong>: enter your own email address and click [Next]</li>
+            <li><strong>Finish</strong>: check the box to agree to the “Google API Services: User Data Policy”, then click [Continue] → [Create]</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>3.1 Enter Yubae's pages</h3>
+      <p>You need these to put the key “In production” in 3.3. You don't need a homepage of your own; just enter Yubae's public pages as they are.</p>
+      <ol>
+        <li>Click [<strong>Branding</strong>] on the left and scroll down to “App domain”.</li>
+        <li>Values to enter
+          <ul>
+            <li><strong>Application home page</strong>: <code>https://uzu-ai-koubou.amauzu.net/</code></li>
+            <li><strong>Application privacy policy link</strong>: <code>https://uzu-ai-koubou.amauzu.net/privacy.html</code></li>
+            <li><strong>Authorized domains</strong>: click [Add domain] and enter <code>amauzu.net</code>
+              <ul>
+                <li>If you enter the two URLs first, red text appears saying the domain amauzu.net was not found. It goes away once you add the authorized domain.</li>
+              </ul>
+            </li>
+            <li>You can leave the other fields (logo, terms of service) empty.</li>
+          </ul>
+        </li>
+        <li>Click [<strong>Save</strong>] at the very bottom.</li>
+      </ol>
+
+      <h3>3.2 Add the permissions (scopes) Yubae uses</h3>
+      <ol>
+        <li>Click [<strong>Data Access</strong>] on the left → [<strong>Add or Remove Scopes</strong>].</li>
+        <li>In the “<strong>Manually add scopes</strong>” box below the list that slides in from the right, paste these 3 lines as they are.
+<pre><code>https://www.googleapis.com/auth/youtube
+https://www.googleapis.com/auth/youtube.force-ssl
+https://www.googleapis.com/auth/yt-analytics.readonly</code></pre>
+        </li>
+        <li>Click [Add to table] → [Update], then click [<strong>Save</strong>] at the bottom of the screen.
+          <ul>
+            <li>Once saved, <code>yt-analytics.readonly</code> is listed under “non-sensitive scopes”, and the other two under “sensitive scopes”.</li>
+            <li>These 3 are the only scopes Yubae asks for. Don't check any other scopes.</li>
+            <li>What the 3 mean: view and edit the videos and playlists of your YouTube channel / add subtitles / read Analytics numbers</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>3.3 Put the key “In production”</h3>
+      <p>A newly made key is in “Testing”. While it stays in Testing, your connection permission expires after 7 days, and only accounts added as test users can connect. Putting it in production removes both limits.</p>
+      <ol>
+        <li>Click [<strong>Audience</strong>] on the left.</li>
+        <li>Under “Publishing status”, click [<strong>Publish app</strong>]. A small dialog asks whether to push to production; click [<strong>Confirm</strong>].
+          <ul>
+            <li>The dialog says that if sensitive scopes are needed, you will need to submit the app for verification. But a key used only by you works without being submitted for review (see the note in step 3 below).</li>
+            <li>If you can't click [Publish app] and it says you need to finish setting things up on the [Branding] page before publishing, check that the two URLs and the authorized domain from 3.1 have been saved.</li>
+          </ul>
+        </li>
+        <li>Check that “Publishing status” has changed to “In production”.
+          <ul>
+            <li>Because it hasn't been through Google's review, a “Google hasn't verified this app” screen appears when you connect (section 5). It's a key you made yourself, so it's fine to go ahead. Yubae's trial key is also used this way until its review is complete.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+    <section>
+      <h2>4. Create the key (client) and download the JSON</h2>
+      <ol>
+        <li>Click [<strong>Clients</strong>] on the left → [<strong>Create Client</strong>].</li>
+        <li>Values to enter
+          <ul>
+            <li><strong>Application type</strong>: “<strong>Desktop app</strong>”</li>
+            <li><strong>Name</strong>: <code>Yubae</code> (only for you to tell clients apart)</li>
+            <li>Don't touch any other fields or checkboxes (such as “Use this client for an AI-powered agent”).</li>
+          </ul>
+        </li>
+        <li>Click [Create].</li>
+        <li>A small dialog saying “OAuth client created” appears. <strong>Before you close the dialog</strong>, click [<strong>Download JSON</strong>].
+          <ul>
+            <li>Once you close the dialog, you can never see the key's secret string (the client secret) again, and you can't download the JSON either (the note in the dialog says so). If you closed it, delete the row you just made in the [Clients] list with the trash icon, and create the client again from the start (there is no download icon in the list).</li>
+            <li>The downloaded file is named <code>client_secret_(a long number).apps.googleusercontent.com.json</code>.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>4.1 Handling the JSON file</h3>
+      <ul>
+        <li>This file contains your key's secret string. <strong>Don't give it to anyone, and don't paste it into chats or social media.</strong></li>
+        <li>Yubae doesn't copy the file; it remembers where you put it. It works even if you leave it in your Downloads folder, but to avoid deleting it by accident, it's safer to choose a place for it, such as inside Documents, and move it there before going on to the next section.</li>
+        <li>After moving it, <strong>don't delete or move it</strong>. If you do move it, choose it again with [Use my own key…] in section 5.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>5. Switch Yubae to your own key and connect</h2>
+      <ol>
+        <li>Open Yubae and click [Settings] in the list on the left.</li>
+        <li>Look at the “YouTube connection” section.
+          <ul>
+            <li>If you are connected now, click [Disconnect] first (you can't change the key while connected).</li>
+          </ul>
+        </li>
+        <li>Under “Key used to connect”, click [<strong>Use my own key…</strong>] and choose the JSON file you downloaded in section 4.
+          <ul>
+            <li>If it says “Your own key: (file name)”, the switch is done.</li>
+            <li>If it says “This JSON is not in the form of an OAuth client (desktop app).”, check that the “Application type” in section 4 is “Desktop app”, and create it again.</li>
+          </ul>
+        </li>
+        <li>If you haven't agreed yet, check “I have read and agree to the Privacy Policy”.</li>
+        <li>Click [<strong>Connect in browser</strong>]. A Google screen opens in your browser.</li>
+        <li>Choose the Google Account that owns your YouTube channel.
+          <ul>
+            <li>If your channel is a Brand Account, you will next see “Choose an account or a brand account”. Choose the one with your channel's name.</li>
+            <li>If it says “Access blocked: … has not completed the Google verification process” (Error 403: access_denied), your key is still in “Testing” and the account you chose isn't a test user. Go back to 3.3 and put the key in production.</li>
+          </ul>
+        </li>
+        <li>“Google hasn't verified this app” appears. It's a key you made yourself, so click [Continue] to go ahead.</li>
+        <li>A list of permissions appears, saying “Select what Yubae can access”. <strong>Check [Select all]</strong> and click [Next].
+          <ul>
+            <li>If you allow only some of them, parts of Yubae (Analytics and subtitles) won't work.</li>
+          </ul>
+        </li>
+        <li>When your browser shows “Permission received. You can close this tab.”, close the tab and go back to Yubae.</li>
+        <li>You're done when your channel's name appears in the “YouTube connection” section.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>6. Go back to the trial key</h2>
+      <p>In Settings, under “YouTube connection”, click [Disconnect], then click [Go back to the trial key] under “Key used to connect”. After that, connect with [Connect in browser].</p>
+    </section>
+    <section>
+      <h2>Troubleshooting</h2>
+      <ul>
+        <li><strong>It says “Access blocked: Yubae has not completed the Google verification process” (Error 403: access_denied) and you can't go on</strong>: your key is still in “Testing”. Put it in production in 3.3, then connect again from [Connect in browser].</li>
+        <li><strong>The connection drops after about 7 days</strong>: your key is still in “Testing” (under Google's rules, permission for a key in Testing expires after 7 days). Put it in production in 3.3, and reconnect in Settings under “YouTube connection”. Your data (plans, records, and the video information you loaded) is not deleted.</li>
+        <li><strong>It says “Can't read your own key file”</strong>: the JSON file has been deleted or moved. Choose the file at its current location again with [Use my own key…] in section 5.</li>
+        <li><strong>It says “Disconnect first to change the key”</strong>: click [Disconnect], then change it.</li>
+      </ul>
+    </section>
+  </div></div>
+</div>
+</main>
+
+<footer class="gut">
+  <div class="wrap">
+    <div><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="licenses.html">Licenses for components we use</a><a href="https://github.com/uzusio/uzu-ai-koubou/releases" target="_blank" rel="noopener">What's changed (release notes)</a></div>
+    <p>Made by <a href="https://x.com/AmauzuVtuber" target="_blank" rel="noopener">天羽うずしお丸</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

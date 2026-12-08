@@ -28,6 +28,26 @@
     dialog.addEventListener("close", function () { if (big) { big.pause(); } });
   }
 
+  // 言語の切り替え（上の帯の <details class="lang">）：開いているときに外を押す・Esc を押すと閉じる。開け閉めそのものは <details> が持つ
+  var langs = document.querySelectorAll("details.lang");
+  if (langs.length) {
+    document.addEventListener("click", function (e) {
+      for (var i = 0; i < langs.length; i++) {
+        if (langs[i].open && !langs[i].contains(e.target)) { langs[i].open = false; }
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") { return; }
+      for (var i = 0; i < langs.length; i++) {
+        if (langs[i].open) {
+          langs[i].open = false;
+          var s = langs[i].querySelector("summary");
+          if (s) { s.focus(); }
+        }
+      }
+    });
+  }
+
   // 画面の切り抜きが見えたら浮き上がらせる（見えない間も表示はしてある）
   var rises = document.querySelectorAll(".rise");
   if ("IntersectionObserver" in window) {

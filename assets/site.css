@@ -64,6 +64,33 @@ nav.top a { color: var(--night-mut); text-decoration: none; font-size: 14px; fon
 nav.top a[aria-current="page"] { background: var(--night-text); color: #161c21; font-weight: 700; }
 nav.top a.get { background: var(--crimson); color: #fff; font-family: var(--round); font-weight: 900; box-shadow: 0 3px 0 #05080a; }
 
+/* 言語の切り替え：上の帯の右端（ダウンロードの右）の地球のボタン。<details> なのでスクリプトが無くても開く。外を押す・Esc で閉じるのは site.js */
+.lang { position: relative; }
+.lang summary { display: inline-flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; font-family: var(--body); font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--night-text); border: 1px solid #2F4260; border-radius: 999px; padding: 5px 12px; white-space: nowrap; user-select: none; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.lang summary svg { width: 16px; height: 16px; flex: none; display: block; }
+.lang summary .caret { font-size: 10px; opacity: .85; }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 6; min-width: 150px; margin: 0; padding: 6px; list-style: none; background: #213453; border: 2px solid #05080a; border-radius: 12px; box-shadow: 0 4px 0 #05080a; display: grid; gap: 2px; }
+.lang-menu a { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; line-height: 1.5; padding: 7px 12px; border-radius: 8px; color: var(--night-text); text-decoration: none; white-space: nowrap; }
+.lang-menu a:hover { background: rgba(255, 255, 255, .08); }
+.lang-menu a[aria-current="true"] { background: #2C426A; font-weight: 700; }
+.lang-menu a[aria-current="true"]::after { content: "✓"; }
+.lang-menu a:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+
+/* 韓国語のページ：日本語の書体にはハングルの字が無いので、ハングルの出る書体に替える（見出しは太い丸い Jua、本文は Noto Sans KR）。
+   Jua は太さが 1 つだけなので、太字を重ねて描かせない。語の途中で行を分けない */
+html:lang(ko) {
+  --display: "Jua", "Noto Sans KR", sans-serif;
+  --round: "Jua", "Noto Sans KR", sans-serif;
+  --body: "Noto Sans KR", "Malgun Gothic", "Yu Gothic", sans-serif;
+  --num: "Outfit", "Noto Sans KR", sans-serif;
+  font-synthesis-weight: none;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3 { word-break: keep-all; }
+
 /* 最初の画面 */
 .hero { background: var(--night); color: var(--night-text); position: relative; overflow: hidden; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 40px; align-items: center; padding-block: 64px 96px; position: relative; z-index: 1; }
@@ -195,6 +222,9 @@ nav.top a.get { background: var(--crimson); color: #fff; font-family: var(--roun
 .doc h1 { font-family: var(--display); font-weight: 900; font-size: clamp(32px, 5vw, 48px); line-height: 1.25; }
 .doc h2 { font-family: var(--round); font-weight: 900; font-size: 22px; padding-left: 14px; border-left: 8px solid var(--sky); line-height: 1.4; }
 .doc section { display: grid; gap: 12px; }
+/* 長い行のコード（own-key の 3 行の URL）が文書の列を画面より広げないよう、列は画面の幅に収め、コードの塊は横に送らせる */
+.doc, .doc section { grid-template-columns: minmax(0, 1fr); }
+.doc pre { max-width: 100%; overflow-x: auto; }
 .doc ul { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
 .updated, .policy-en { font-size: 14px; color: var(--mut); }
 code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.92em; background: var(--sky2); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
@@ -236,7 +266,8 @@ footer a { color: var(--sky); margin-right: 16px; }
   .feat.flip .shot { order: 0; }
   .pillars { grid-template-columns: minmax(0, 1fr); }
   .sticker.s1 { left: 0; } .sticker.s2 { right: 0; }
-  nav.top { margin-left: 0; }
+  nav.top { margin-left: 0; order: 2; flex-basis: 100%; }
+  .lang { order: 1; margin-left: auto; }  /* 狭い幅では、言語のボタンを 1 行目の右端（名前の右）に置き、ページの並びを 2 行目にする */
   .crop { box-shadow: 6px 6px 0 var(--shadow, var(--sky)); }
   .win { box-shadow: 7px 7px 0 var(--sky); }
   .dl-box { box-shadow: 7px 7px 0 var(--edge); }
