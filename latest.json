@@ -1,13 +1,40 @@
 {
-  "version": "0.4.0",
-  "published": "2026-11-28",
+  "version": "0.5.0",
+  "published": "2026-12-10",
   "notes": [
-    "どの画面でも、右の「AI と話す欄」で AI と話せるようになりました。画面でできる操作は AI にも頼めます。",
-    "分析の画面を作り直しました。「概要」「シリーズ分析」「シリーズ管理」の 3 つのタブに分け、数字の上に、いま何が起きているかを 1 文で出します。",
-    "Shorts の切り抜きで、要らない所を切れるようになりました。間（ま）をまとめて詰めることも、切った所を戻すこともできます。",
-    "横長の切り抜きを作れるようになりました（ベータ版）。配信の録画から場面を選んで並べ、1 本の動画に書き出します。",
-    "テロップの画面ができました。テロップの型（字・色・縁・動き・効果音）を作って、切り抜きで使えます。"
+    "英語版・韓国語版ができました。画面の言語（日本語・English・한국어）と、配信の言語を別々に選べます。英語や韓国語で話している録画でも、文字起こし・テロップ・字幕が、その言語で働きます。",
+    "アプリの名前が『夕映え』になりました。アプリの色を、夕映え（明るい・暗い）と渦潮から選べます。",
+    "切り抜き（ベータ版）で、縦型（9:16）の動画を書き出せるようになりました。映像の上の素材は、大きさと位置を数字で決められ、マスク・角の丸み・縁と影・回す・濃さ・出方と消え方の動きで整えられます。",
+    "映像の人の顔などに、モザイクやぼかしを掛けられるようになりました。置いた所を必ず通り、その間は映像の動きに付いていきます。",
+    "素材と映像を、その動画だけのものと、いつも使うものに分けて持てるようになりました。旅行の写真や動画を何十個入れても、ほかの動画の一覧に溜まりません。",
+    "うまく動かない所や、あったらいいと思う働きを、設定や右の「AI と話す欄」から、作った人に送れるようになりました。"
   ],
+  "notes_by_lang": {
+    "ja": [
+      "英語版・韓国語版ができました。画面の言語（日本語・English・한국어）と、配信の言語を別々に選べます。英語や韓国語で話している録画でも、文字起こし・テロップ・字幕が、その言語で働きます。",
+      "アプリの名前が『夕映え』になりました。アプリの色を、夕映え（明るい・暗い）と渦潮から選べます。",
+      "切り抜き（ベータ版）で、縦型（9:16）の動画を書き出せるようになりました。映像の上の素材は、大きさと位置を数字で決められ、マスク・角の丸み・縁と影・回す・濃さ・出方と消え方の動きで整えられます。",
+      "映像の人の顔などに、モザイクやぼかしを掛けられるようになりました。置いた所を必ず通り、その間は映像の動きに付いていきます。",
+      "素材と映像を、その動画だけのものと、いつも使うものに分けて持てるようになりました。旅行の写真や動画を何十個入れても、ほかの動画の一覧に溜まりません。",
+      "うまく動かない所や、あったらいいと思う働きを、設定や右の「AI と話す欄」から、作った人に送れるようになりました。"
+    ],
+    "en": [
+      "The app now comes in English and Korean. You can choose the display language and the stream language separately, and transcription, captions, and subtitles work in the language you speak.",
+      "The app is now called \"Yubae.\" You can choose the app's colors from Yubae (light or dark) and Whirlpool.",
+      "Clips (beta) can now export vertical (9:16) videos. Media can be sized and placed with numbers, and given a mask, rounded corners, a border and shadow, rotation, opacity, and motion.",
+      "You can now pixelate or blur people's faces and other parts of the video. The mosaic always passes through the points you place, and between them it follows the motion in the video.",
+      "You can now keep media and footage either just for one video or for use in every video. Even if you add dozens of travel photos or videos, they won't pile up in the lists for your other videos.",
+      "You can now send the developer things that don't work well or features you'd like, from Settings or from the Talk to AI pane on the right."
+    ],
+    "ko": [
+      "영어판과 한국어판이 생겼어요. 표시 언어(日本語·English·한국어)와 방송 언어를 따로 고를 수 있어요. 영어나 한국어로 말하는 녹화본에서도 스크립트·캡션·자막이 그 언어로 작동해요.",
+      "앱 이름이 '유바에'가 됐어요. 앱의 색을 유바에(밝음·어두움)와 소용돌이 중에서 고를 수 있어요.",
+      "클립(베타)에서 세로(9:16) 동영상을 내보낼 수 있게 됐어요. 영상 위의 미디어는 크기와 위치를 숫자로 정할 수 있고, 마스크·모서리 둥글기·테두리와 그림자·회전·불투명도·등장과 퇴장의 움직임으로 다듬을 수 있어요.",
+      "영상 속 사람 얼굴 등에 모자이크나 흐림 효과를 넣을 수 있게 됐어요. 둔 지점은 반드시 지나고, 그 사이에는 영상의 움직임을 따라가요.",
+      "미디어와 영상을 그 동영상만의 것과 늘 쓰는 것으로 나눠 둘 수 있게 됐어요. 여행 사진이나 동영상을 수십 개 넣어도 다른 동영상의 목록에 쌓이지 않아요.",
+      "잘 작동하지 않는 곳이나 있으면 좋겠다고 생각하는 기능을, 설정이나 오른쪽 'AI와 대화' 칸에서 만든 사람에게 보낼 수 있게 됐어요."
+    ]
+  },
   "get_url": "https://uzu-ai-koubou.amauzu.net/#download",
   "get_label": "体験版をダウンロード"
 }
