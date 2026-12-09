@@ -130,7 +130,7 @@ html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3 { word-break: keep-all; }
 
 /* 流れる帯 */
 .band { background: #DC2F33; color: #FFFFFF; border-block: 3px solid #05080a; overflow: hidden; transform: rotate(-1.2deg) scale(1.03); margin-block: -22px 0; position: relative; z-index: 2; }
-.track { display: flex; width: max-content; animation: slide 26s linear infinite; }
+.track { display: flex; width: max-content; animation: slide 26s linear infinite; animation-direction: reverse; }
 .track span { font-family: var(--display); font-weight: 900; font-size: clamp(20px, 3vw, 30px); padding: 8px 0; white-space: nowrap; }
 .track span b { color: #FFCF5C; padding: 0 .6em; font-weight: 900; }
 @keyframes slide { to { transform: translateX(-50%); } }
