@@ -1,22 +1,18 @@
 {
-  "version": "0.5.1",
-  "published": "2026-12-12",
+  "version": "0.5.2",
+  "published": "2026-12-13",
   "notes": [
-    "切り抜きのテロップの型を作り直しました。新しく作る切り抜きから新しい見た目になり、前に作った切り抜きは前の見た目のまま書き出します。",
-    "自動テロップに表情「ツッコミ」を足しました。テロップの型に表情のラベルを付けてお気に入りにすると、その表情の行に自動で付きます。同じ表情に 2 つ以上あれば、行ごとに AI が選びます。アプリに入っている型もお気に入りにできます。"
+    "YouTube の開発者向けの決まりに合わせて、分析の一部を見直しました。動画のシリーズは、再生リストから作ります。"
   ],
   "notes_by_lang": {
     "ja": [
-      "切り抜きのテロップの型を作り直しました。新しく作る切り抜きから新しい見た目になり、前に作った切り抜きは前の見た目のまま書き出します。",
-      "自動テロップに表情「ツッコミ」を足しました。テロップの型に表情のラベルを付けてお気に入りにすると、その表情の行に自動で付きます。同じ表情に 2 つ以上あれば、行ごとに AI が選びます。アプリに入っている型もお気に入りにできます。"
+      "YouTube の開発者向けの決まりに合わせて、分析の一部を見直しました。動画のシリーズは、再生リストから作ります。"
     ],
     "en": [
-      "The caption styles for clips have been rebuilt. New clips you make get the new look, and clips you made before are exported with their old look.",
-      "Auto captions add a \"Retort\" mood. Favorite a caption style with mood labels and it goes on lines with that mood. If several share a mood, AI picks per line. App styles can be favorites too."
+      "Reworked parts of Analytics to follow YouTube's rules for developers. Video series are now made from your playlists."
     ],
     "ko": [
-      "클립의 자막 스타일을 새로 만들었어요. 새로 만드는 클립부터 새 모양이 되고, 전에 만든 클립은 전의 모양 그대로 내보내요.",
-      "자동 캡션에 감정 '태클'을 더했어요. 자막 스타일에 감정 라벨을 붙이고 즐겨찾기하면, 그 감정의 줄에 자동으로 붙어요. 같은 감정에 두 개 이상 있으면, 줄마다 AI가 골라요. 앱에 들어 있는 스타일도 즐겨찾기할 수 있어요."
+      "YouTube의 개발자용 규칙에 맞춰, 분석의 일부를 손봤어요. 동영상 시리즈는 재생목록으로 만들어요."
     ]
   },
   "get_url": "https://uzu-ai-koubou.amauzu.net/#download",
